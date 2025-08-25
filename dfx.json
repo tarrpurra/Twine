@@ -1,17 +1,19 @@
 {
   "canisters": {
+    "icrc1_ledger_canister": {
+      "type": "custom",
+      "candid": "https://github.com/dfinity/ic/releases/download/ledger-suite-icrc-2025-06-19/ledger.did",
+      "wasm": "https://github.com/dfinity/ic/releases/download/ledger-suite-icrc-2025-06-19/ic-icrc1-ledger.wasm.gz",
+      "init_arg": "(variant { Init = record { token_symbol = \"STK\"; token_name = \"Social_token\";minting_account = record { owner = principal \"rvvc2-siwy5-r2mg4-b76ap-nzflu-gchp4-ehoal-6k5qs-fkggh-5mstn-7ae\";subaccount = null}; transfer_fee = 1000:nat ; metadata = vec {}; feature_flags = opt record { icrc2 = true }; initial_balances = vec { record { record { owner = principal \"uxrrr-q7777-77774-qaaaq-cai\";subaccount = null };1_000_000_000_000:nat } }; archive_options = record { num_blocks_to_archive = 2000:nat64; trigger_threshold = 1000:nat64; controller_id = principal \"rvvc2-siwy5-r2mg4-b76ap-nzflu-gchp4-ehoal-6k5qs-fkggh-5mstn-7ae\"; cycles_for_archive_creation = null; } } })"
+    },
     "icp_social_backend": {
       "candid": "src/icp_social_backend/icp_social_backend.did",
       "package": "icp_social_backend",
       "type": "rust"
     },
     "icp_social_frontend": {
-      "dependencies": [
-        "icp_social_backend"
-      ],
-      "source": [
-        "src/icp_social_frontend/dist"
-      ],
+      "dependencies": ["icp_social_backend"],
+      "source": ["src/icp_social_frontend/dist"],
       "type": "assets",
       "workspace": "icp_social_frontend"
     }

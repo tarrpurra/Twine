@@ -1,3 +1,28 @@
-service : {
-    "greet": (text) -> (text) query;
+type Post = record {
+  id : nat64;
+  like_count : nat32;
+  "text" : text;
+  created_at : nat64;
+  author : principal;
+};
+type Result = variant { Ok : nat; Err : text };
+type User = record {
+  bio : text;
+  "principal" : principal;
+  created_at : nat64;
+  handle : text;
+};
+service : (opt principal) -> {
+  claim_rewards : () -> (Result);
+  create_post : (text) -> (nat64);
+  follow : (principal) -> ();
+  get_followers : (principal) -> (vec principal) query;
+  get_following : (principal) -> (vec principal) query;
+  get_pending_rewards : () -> (nat64) query;
+  get_post : (nat64) -> (opt Post) query;
+  get_profile : (principal) -> (opt User) query;
+  get_timeline : (opt nat64, nat32) -> (vec Post) query;
+  like : (nat64) -> ();
+  register_user : (text, text) -> ();
+  unfollow : (principal) -> ();
 }
