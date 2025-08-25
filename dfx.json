@@ -1,0 +1,27 @@
+{
+  "canisters": {
+    "icp_social_backend": {
+      "candid": "src/icp_social_backend/icp_social_backend.did",
+      "package": "icp_social_backend",
+      "type": "rust"
+    },
+    "icp_social_frontend": {
+      "dependencies": [
+        "icp_social_backend"
+      ],
+      "source": [
+        "src/icp_social_frontend/dist"
+      ],
+      "type": "assets",
+      "workspace": "icp_social_frontend"
+    }
+  },
+  "defaults": {
+    "build": {
+      "args": "",
+      "packtool": ""
+    }
+  },
+  "output_env_file": ".env",
+  "version": 1
+}
